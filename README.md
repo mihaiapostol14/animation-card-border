@@ -1,43 +1,39 @@
-# Simple Animated Card Border With HTML & CSS
+# Animated Border Card
 
-This repository contains a stylish card component with an animated glowing border effect created using CSS and HTML.
+[![HTML5](https://img.shields.io/badge/HTML5-markup-orange?logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-styling-blue?logo=css3&logoColor=white)](https://developer.mozilla.org/docs/Web/CSS)
 
-## Overview
+## Preview
 
-The project demonstrates how to create a card component with an animated glowing border effect. The card is styled using CSS to provide a visually appealing look and feel. The project showcases various CSS techniques, including pseudo-elements, conic gradients, and keyframe animations.
+A small, dependency-free card demo built with semantic HTML and CSS. It centers a dark content card on a dark page and gives its rounded border a continuously rotating, multicolor gradient with a soft glow.
 
-## Features
+![Animated border card preview](assets/preview.png)
 
-- **Global Styles**: Resets default margin and padding for all elements, and uses `box-sizing: border-box` to ensure elements respect their width and height.
-- **Body Styling**: Centers the `.card-container` both vertically and horizontally, and applies a dark background color (`#0B0D15`) to enhance the glowing effect of the card.
-- **Card Container**: Limits the maximum width to `400px` and height to `50%` of the viewport, uses a dark theme (`#1c1f2b`) as the background for the card, centers text within the card, and positions itself relative to allow pseudo-elements (`::before` and `::after`) to be positioned correctly.
-- **Text Styling**: Styles the title (`.card-title`) and the text (`.card-text`) in white for contrast, capitalizes the title, and increases the font size to `1.5rem`.
-- **Animated Glowing Border Effect**: Defines `@property --angle` to handle the animation of the conic gradient, uses `::after` to create a border with a conic gradient that cycles through various colors, applies a blur effect with `::before` for an additional glowing look, and implements `@keyframes spin` to rotate the gradient continuously, creating a dynamic glowing border effect.
+## How it works
 
-## File Structure
+`html/index.html` contains the page metadata and a semantic `<main>` / `<article>` card, with a heading and placeholder paragraph. It loads `css/style.css` and `js/script.js` using paths relative to the HTML file. The JavaScript file currently contains only a placeholder comment; the card and its animation are implemented entirely in CSS.
 
-The project consists of the following files:
+The stylesheet defines color, typography, spacing, border, shadow, and motion tokens in `:root`, then applies a box-sizing reset and a centered, full-viewport grid layout. The card uses a conic gradient as its border background and a padded inner surface to reveal the border. A blurred `::before` pseudo-element renders the glow. The `@property`-registered `--card-border-angle` custom property rotates from `0deg` to `360deg` in a four-second, linear, infinite CSS animation, applied to both the card and glow.
 
-- `index.html`: Contains the HTML structure of the card component.
-- `styles.css`: Contains the CSS styles for the card component, including the global styles, body styling, card container, text styling, and the animated glowing border effect.
+The CSS also includes a visible `:focus-visible` outline, disables the rotation for users who request reduced motion while retaining a static gradient, and provides a solid-color fallback when conic gradients are unsupported. The document includes a description and theme-color metadata. No framework, package manager, external runtime dependency, or JavaScript interaction is present.
 
-## Usage
+## Project structure
 
-To use this project locally, clone the repository and open `index.html` in your browser:
-
-```bash
-git clone https://github.com/mihaiapostol14/animation-card-border.git
-cd animation-card-border
-
+```text
+assets/preview.png   Screenshot/preview image
+css/style.css        Layout, design tokens, card styling, animation, and fallbacks
+html/index.html      Card markup and page metadata
+js/script.js         Empty JavaScript placeholder
+README.md            Project documentation
 ```
+
+## Run locally
+
+Open `html/index.html` in a browser. The stylesheet and script references are relative to that file, so the existing directory structure should be kept intact.
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-
-## Contributing
-
-Contributions are welcome! Please open an issue or submit a pull request for any improvements or suggestions.
+No open-source license is currently included. This project is being prepared for future commercial work; no open-source license is granted by this repository.
 
 ## Author
 
